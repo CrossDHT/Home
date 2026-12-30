@@ -1,21 +1,279 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="refresh" content="0;url=https://script.google.com/macros/s/AKfycbxAY4NqzEKHhZ1E93ryb59xAt92aJsT_jvvIIDmqNhEOTxuJ9mzGWDn9F07qKRfQtAIHg/exec">
-  <title>Home</title>
-  <script>
-    window.location.replace(
-      "https://script.google.com/macros/s/AKfycbxAY4NqzEKHhZ1E93ryb59xAt92aJsT_jvvIIDmqNhEOTxuJ9mzGWDn9F07qKRfQtAIHg/exec"
-    );
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Crossdht Portal: open Our Project or File Sharing">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20720%20720%22%3E%3Crect%20width%3D%22720%22%20height%3D%22720%22%20fill%3D%22%23121212%22/%3E%3Crect%20x%3D%22314%22%20y%3D%22108%22%20width%3D%2292%22%20height%3D%22504%22%20rx%3D%2230%22%20transform%3D%22rotate%2845%20360%20360%29%22%20fill%3D%22%23c0c0c0%22%20stroke%3D%22%23919191%22%20stroke-width%3D%2220%22/%3E%3Crect%20x%3D%22314%22%20y%3D%22108%22%20width%3D%2292%22%20height%3D%22504%22%20rx%3D%2230%22%20transform%3D%22rotate%28-45%20360%20360%29%22%20fill%3D%22%23c0c0c0%22%20stroke%3D%22%23919191%22%20stroke-width%3D%2220%22/%3E%3Cpath%20d%3D%22M308%2094H412V308H626V412H412V626H308V412H94V308H308Z%22%20fill%3D%22%23c8b358%22%20stroke%3D%22%23453800%22%20stroke-width%3D%2220%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+<title>Crossdht Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@600;900&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e9e9e6;--tile:#fff;--ink:#0d0d0d;--muted:#66665f;--dot:#c4c4be;--gold:#cfae3a;--petal:#bdbdb8}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#000;--tile:#1b1b1d;--ink:#f4f4f1;--muted:#98988f;--dot:#2b2b2e;--petal:#c9c9c9}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;
+  padding:max(18px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom));
+  background:radial-gradient(var(--dot) 1.3px,transparent 1.6px) 0 0/18px 18px,var(--bg);
+  color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+main{width:min(100%,420px);display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tile{background:var(--tile);border-radius:32px}
+.dots{font-family:Doto,ui-monospace,monospace;font-weight:900}
+header{grid-column:1/-1;padding:6px 8px 2px}
+h1{font-size:clamp(38px,12vw,56px);line-height:1}
+header p{color:var(--muted);margin-top:4px}
+.logo,.clock{aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center}
+.logo{border:0;cursor:pointer;color:inherit}
+.logo svg{width:68%;margin:auto;transition:transform .6s cubic-bezier(.3,1.7,.5,1)}
+.logo svg{width:clamp(80px,26vw,120px)}
+.clock .dots{font-size:clamp(34px,10vw,46px)}
+.clock small{color:var(--muted);font-size:14px}
+.app{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:20px;min-height:128px;
+  text-decoration:none;color:inherit;transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
+.icon{flex:none;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--bg)}
+.icon svg{width:36px;height:36px;fill:currentColor}
+.app h2{font-size:23px;line-height:1.15}
+.app p{font-size:14px;opacity:.7;margin-top:3px}
+.go{margin-left:auto;font-size:26px}
+.gold{background:var(--gold);color:#111}
+.gold .icon{background:#111;color:var(--gold)}
+
+.app:active{transform:scale(.95)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+footer{grid-column:1/-1;text-align:center;color:var(--muted);font-size:12px;margin-top:4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* roomy, responsive, playful */
+body{padding:max(32px,env(safe-area-inset-top)) clamp(20px,5vw,64px) max(32px,env(safe-area-inset-bottom));background:var(--bg);overflow-x:hidden}
+#field{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+body{isolation:isolate}
+main{width:min(100%,520px);gap:20px}
+header{padding:12px 8px}
+header p{font-size:18px;margin-top:10px}
+h1 i{display:inline-block;font-style:normal;animation:wave 3.6s ease-in-out infinite;animation-delay:calc(var(--i)*.09s)}
+.tile{border-radius:40px}
+.app{min-height:148px;padding:26px;gap:20px}
+main>*{animation:pop .8s cubic-bezier(.25,1.6,.45,1) backwards;animation-delay:calc(var(--n)*.09s)}
+.app{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--y,0px)) scale(var(--s,1));transition:transform .5s cubic-bezier(.25,1.9,.4,1)}
+@media (hover:hover){.app:hover{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-8px) scale(1.02)}}
+.app:active{transform:scale(.94)}
+.icon,.go{transition:transform .5s cubic-bezier(.25,2,.4,1)}
+@media (hover:hover){.app:hover .icon{transform:rotate(-14deg) scale(1.14)}}
+@media (hover:hover){.app:hover .go{transform:translate(6px,-6px) scale(1.25)}}
+.logo{touch-action:none;cursor:grab}
+.logo:active{cursor:grabbing}
+.logo svg{transition:none;animation:float 4s ease-in-out infinite;will-change:transform}
+footer{margin-top:16px}
+@media (min-width:820px){
+  main{width:min(100%,1040px);grid-template-columns:repeat(4,1fr);gap:28px}
+  header{grid-column:span 2;align-self:center}
+  h1{font-size:clamp(56px,6.4vw,82px)}
+  .app{grid-column:span 2;min-height:260px;padding:34px;flex-wrap:wrap;align-content:space-between}
+  .app>span:nth-child(2){order:3;width:100%}
+  .app h2{font-size:36px}
+  .icon{width:88px;height:88px}
+}
+@keyframes pop{from{opacity:0;scale:.6;translate:0 50px}}
+@keyframes wave{0%,70%,100%{translate:0 0}80%{translate:0 -9px}}
+@keyframes float{50%{translate:0 -8px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* no selecting, extra play */
+body{grid-template-columns:minmax(0,1fr)}
+.tile.logo,.tile.clock{border-radius:50%}
+*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
+.tile.logo{background:#121212;position:relative;z-index:5}
+.logo svg{width:86%;pointer-events:none}
+h1 i{cursor:pointer}
+h1 i.hop{animation:hop .7s cubic-bezier(.3,1.6,.5,1)}
+.clock{cursor:pointer}
+.clock.flip{animation:flip .7s cubic-bezier(.3,1.5,.5,1)}
+.bit{position:fixed;left:0;top:0;width:28px;height:28px;pointer-events:none;z-index:9}
+body.party .tile{animation:jelly .6s ease-in-out infinite alternate}
+@keyframes hop{35%{translate:0 -28px;rotate:14deg;color:var(--gold)}}
+@keyframes flip{to{rotate:y 360deg}}
+@keyframes jelly{from{rotate:-2deg;scale:1 .97}to{rotate:2deg;scale:.97 1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* phones: fill the screen */
+html{-webkit-text-size-adjust:100%}
+a,button,.clock,h1 i{touch-action:manipulation}
+.tile.logo{touch-action:none}
+@media (max-width:819px){
+  body{display:block;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+  main{margin:0 auto;min-height:calc(100vh - 32px);min-height:calc(100svh - 32px);gap:12px;grid-template-rows:auto auto minmax(150px,1fr) minmax(150px,1fr) auto}
+  header{padding:8px 6px 4px}
+  h1{font-size:clamp(46px,17vw,88px)}
+  header p{margin-top:4px}
+  .app{min-height:150px;padding:22px;border-radius:36px;flex-wrap:wrap;align-content:space-between;row-gap:10px}
+  .app>span:nth-child(2){order:3;width:100%}
+  .app h2{font-size:clamp(28px,8.5vw,40px)}
+  .app p{font-size:15px}
+  .icon{width:64px;height:64px}
+  .go{font-size:32px}
+  footer{margin:0}
+  main{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tile.logo,.tile.clock{width:100%;max-width:200px;justify-self:center;align-self:center}
+}
+@media (orientation:landscape) and (max-height:500px){
+  body{display:block;padding:12px max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left))}
+  main{width:100%;max-width:880px;min-height:0;margin:0 auto;gap:12px;grid-template-columns:repeat(4,1fr);grid-template-rows:none}
+  header{grid-column:span 2;align-self:center}
+  h1{font-size:48px}
+  .tile.logo,.tile.clock{width:120px;justify-self:center}
+  .app{grid-column:span 2;min-height:140px;padding:18px}
+  footer{display:none}
+}
+@media (max-width:819px) and (max-height:700px) and (orientation:portrait){
+  main{gap:10px;grid-template-rows:auto auto minmax(124px,1fr) minmax(124px,1fr) auto}
+  h1{font-size:46px}
+  .tile.logo,.tile.clock{max-width:136px}
+  .app{min-height:124px;padding:16px 20px;row-gap:4px}
+  .icon{width:48px;height:48px}
+  footer{display:none}
+}
+@media (orientation:landscape) and (max-height:500px){.clock .dots{font-size:28px}}
+</style>
 </head>
 <body>
-  <p>Redirecting to Home...</p>
-  <a href="https://script.google.com/macros/s/AKfycbxAY4NqzEKHhZ1E93ryb59xAt92aJsT_jvvIIDmqNhEOTxuJ9mzGWDn9F07qKRfQtAIHg/exec">
-    Continue to Home
+<canvas id="field" aria-hidden="true"></canvas>
+<main>
+  <header>
+    <h1 class="dots" aria-label="crossdht"><i style="--i:0" aria-hidden="true">c</i><i style="--i:1" aria-hidden="true">r</i><i style="--i:2" aria-hidden="true">o</i><i style="--i:3" aria-hidden="true">s</i><i style="--i:4" aria-hidden="true">s</i><i style="--i:5" aria-hidden="true">d</i><i style="--i:6" aria-hidden="true">h</i><i style="--i:7" aria-hidden="true">t</i></h1>
+    <p>Where to today?</p>
+  </header>
+
+  <button class="tile logo" type="button" aria-label="Drag, throw or tap the logo">
+    <svg id="mark" viewBox="0 0 720 720" aria-hidden="true"><rect x="314" y="108" width="92" height="504" rx="30" transform="rotate(45 360 360)" fill="#c0c0c0" stroke="#919191" stroke-width="20"/><rect x="314" y="108" width="92" height="504" rx="30" transform="rotate(-45 360 360)" fill="#c0c0c0" stroke="#919191" stroke-width="20"/><path d="M308 94H412V308H626V412H412V626H308V412H94V308H308Z" fill="#c8b358" stroke="#453800" stroke-width="20" stroke-linejoin="round"/></svg>
+  </button>
+
+  <div class="tile clock">
+    <span class="dots" id="time">--:--</span>
+    <small id="date">Today</small>
+  </div>
+
+  <a draggable="false" class="tile app gold" href="https://script.google.com/macros/s/AKfycbxAY4NqzEKHhZ1E93ryb59xAt92aJsT_jvvIIDmqNhEOTxuJ9mzGWDn9F07qKRfQtAIHg/exec">
+    <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="7" r="4"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><circle cx="17" cy="17" r="4"/></svg></span>
+    <span><h2>Our Project</h2><p>Project space</p></span>
+    <span class="go" aria-hidden="true">↗</span>
   </a>
+
+  <a draggable="false" class="tile app" href="https://script.google.com/macros/s/AKfycbyGy1kug1nUPglYRkleinsAFybzrSPOdudM3I2Tql9FELPJYjAc7q38m-mL5ph8m_Bz/exec">
+    <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+    <span><h2>File Sharing</h2><p>Upload and share files</p></span>
+    <span class="go" aria-hidden="true">↗</span>
+  </a>
+
+  <footer>© 2026 Crossdht Portal</footer>
+</main>
+<script>
+function tick(){
+  const n=new Date();
+  document.getElementById('time').textContent=n.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('date').textContent=n.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+}
+tick();setInterval(tick,1000);
+document.querySelectorAll('main>*').forEach((el,i)=>{
+  el.style.setProperty('--n',i);
+});
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// logo: drag it, fling it off the walls, tap it for confetti
+const logo=document.querySelector('.logo'),mark=document.getElementById('mark');
+let x=0,y=0,vx=0,vy=0,r=0,target=0,down=null,moved=false,taps=0,last=0,partyTimer;
+logo.addEventListener('pointerdown',e=>{down={x:e.clientX-x,y:e.clientY-y};moved=false;vx=vy=0;logo.setPointerCapture(e.pointerId)});
+logo.addEventListener('pointermove',e=>{
+  if(!down)return;
+  const nx=e.clientX-down.x,ny=e.clientY-down.y;
+  if(Math.hypot(nx-x,ny-y)>3)moved=true;
+  vx=nx-x;vy=ny-y;x=nx;y=ny;
+});
+['pointerup','pointercancel'].forEach(t=>logo.addEventListener(t,()=>down=null));
+function burst(){
+  if(calm)return;
+  const b=logo.getBoundingClientRect(),cx=b.left+b.width/2-14,cy=b.top+b.height/2-14;
+  for(let i=0;i<14;i++){
+    const bit=mark.cloneNode(true);bit.removeAttribute('id');bit.removeAttribute('style');bit.setAttribute('class','bit');
+    document.body.appendChild(bit);
+    const a=Math.random()*7,d=80+Math.random()*150,ex=cx+Math.cos(a)*d,ey=cy+Math.sin(a)*d;
+    bit.animate([
+      {transform:`translate(${cx}px,${cy}px) scale(.3)`},
+      {transform:`translate(${ex}px,${ey}px) scale(1.2) rotate(240deg)`,offset:.6},
+      {transform:`translate(${ex}px,${ey+160}px) scale(.4) rotate(420deg)`,opacity:0}
+    ],{duration:900+Math.random()*500,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>bit.remove();
+  }
+}
+logo.addEventListener('click',()=>{
+  if(moved)return;
+  const now=Date.now();taps=now-last<700?taps+1:1;last=now;
+  target+=360;burst();
+  if(taps>=5){
+    document.body.classList.add('party');clearTimeout(partyTimer);
+    partyTimer=setTimeout(()=>document.body.classList.remove('party'),4000);
+  }
+});
+
+// letters hop, clock flips
+document.querySelectorAll('h1 i').forEach(l=>{
+  l.addEventListener('pointerdown',()=>l.classList.add('hop'));
+  l.addEventListener('pointerenter',()=>l.classList.add('hop'));
+  l.addEventListener('animationend',()=>l.classList.remove('hop'));
+});
+const clock=document.querySelector('.clock');
+clock.addEventListener('click',()=>clock.classList.add('flip'));
+clock.addEventListener('animationend',e=>{if(e.animationName==='flip')clock.classList.remove('flip')});
+
+// dot field: dots jump away from the pointer and ripple on tap
+const cv=document.getElementById('field'),c=cv.getContext('2d');
+let W,H,px=-999,py=-999,waves=[];
+function size(){
+  const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+  cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);
+}
+size();addEventListener('resize',()=>{size();if(calm)draw(0)});
+addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY});
+addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY;if(!calm)waves.push({x:px,y:py,t:performance.now()})});
+['pointerup','pointercancel'].forEach(t=>addEventListener(t,e=>{if(e.pointerType!=='mouse')px=py=-999}));
+function draw(now){
+  c.clearRect(0,0,W,H);
+  const css=getComputedStyle(document.documentElement),base=css.getPropertyValue('--dot'),gold=css.getPropertyValue('--gold');
+  waves=waves.filter(w=>now-w.t<1200);
+  for(let gx=12;gx<W;gx+=24)for(let gy=12;gy<H;gy+=24){
+    let dx=gx-px,dy=gy-py,d=Math.hypot(dx,dy)||1,k=Math.max(0,1-d/130);
+    let ox=dx/d*k*16,oy=dy/d*k*16;
+    for(const w of waves){
+      const wd=Math.hypot(gx-w.x,gy-w.y)||1,age=now-w.t;
+      const a=Math.max(0,1-Math.abs(wd-age*.5)/50)*(1-age/1200);
+      ox+=(gx-w.x)/wd*a*14;oy+=(gy-w.y)/wd*a*14;k=Math.max(k,a);
+    }
+    c.fillStyle=k>.08?gold:base;
+    c.beginPath();c.arc(gx+ox,gy+oy,1.5+k*2,0,7);c.fill();
+  }
+}
+function frame(now){
+  if(!down){
+    if(Math.hypot(vx,vy)>14){ // thrown: fly and bounce
+      vx*=.975;vy*=.975;x+=vx;y+=vy;
+      const b=mark.getBoundingClientRect();
+      if((b.left<0&&vx<0)||(b.right>W&&vx>0)){vx*=-1;target+=90}
+      if((b.top<0&&vy<0)||(b.bottom>H&&vy>0)){vy*=-1;target+=90}
+    }else{vx=(vx-x*.08)*.86;vy=(vy-y*.08)*.86;x+=vx;y+=vy}
+  }
+  r+=(target-r)*.08;
+  mark.style.transform=`translate(${x}px,${y}px) rotate(${r}deg)`;
+  draw(now);requestAnimationFrame(frame);
+}
+if(calm)draw(0);else requestAnimationFrame(frame);
+
+// tiles tilt toward the mouse
+if(!calm)document.querySelectorAll('.app').forEach(t=>{
+  t.addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse')return;
+    const b=t.getBoundingClientRect();
+    t.style.setProperty('--ry',((e.clientX-b.left)/b.width-.5)*10+'deg');
+    t.style.setProperty('--rx',(.5-(e.clientY-b.top)/b.height)*10+'deg');
+  });
+  t.addEventListener('pointerleave',()=>{t.style.removeProperty('--rx');t.style.removeProperty('--ry')});
+});
+</script>
 </body>
 </html>

@@ -105,7 +105,7 @@ a,button,.clock,h1 i{touch-action:manipulation}
 .tile.logo{touch-action:none}
 @media (max-width:819px){
   body{display:block;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-  main{margin:0 auto;min-height:calc(100vh - 32px);min-height:calc(100svh - 32px);gap:12px;grid-template-rows:auto auto minmax(150px,1fr) minmax(150px,1fr) auto}
+  main{margin:0 auto;min-height:calc(100vh - 32px);min-height:calc(100svh - 32px);gap:12px;grid-template-rows:auto auto minmax(150px,1fr) minmax(150px,1fr) minmax(150px,1fr) auto}
   header{padding:8px 6px 4px}
   h1{font-size:clamp(42px,14vw,88px)}
   header p{margin-top:4px}
@@ -129,7 +129,7 @@ a,button,.clock,h1 i{touch-action:manipulation}
   footer{font-size:0}
 }
 @media (max-width:819px) and (max-height:700px) and (orientation:portrait){
-  main{gap:10px;grid-template-rows:auto auto minmax(124px,1fr) minmax(124px,1fr) auto}
+  main{gap:10px;grid-template-rows:auto auto minmax(124px,1fr) minmax(124px,1fr) minmax(124px,1fr) auto}
   h1{font-size:46px}
   .tile.logo,.tile.clock{max-width:136px}
   .app{min-height:124px;padding:16px 20px;row-gap:4px}
@@ -307,7 +307,7 @@ html{overflow-x:clip}
 #send{background:none;animation:none}
 #send canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 html,body{overscroll-behavior:none}
-@media (max-width:819px) and (orientation:portrait){.app{padding:14px 20px;row-gap:4px;min-height:116px}.icon{width:52px;height:52px}main{grid-template-rows:auto auto minmax(116px,1fr) minmax(116px,1fr) auto}}
+@media (max-width:819px) and (orientation:portrait){.app{padding:14px 20px;row-gap:4px;min-height:116px}.icon{width:52px;height:52px}main{grid-template-rows:auto auto minmax(116px,1fr) minmax(116px,1fr) minmax(116px,1fr) auto}}
 :root{--spring:cubic-bezier(.3,1.5,.5,1)}
 @supports (animation-timing-function:linear(0,1)){:root{--spring:linear(0,0.034,0.119,0.236,0.368,0.502,0.629,0.743,0.84,0.919,0.981,1.026,1.056,1.074,1.082,1.083,1.078,1.07,1.059,1.048,1.037,1.027,1.018,1.01,1.004,1,0.997,0.995,0.993,0.993,0.993,0.994,0.995,0.995,0.996,0.997,0.998,0.999,0.999,1,1)}}
 #game,#bio,#cal,#dayinfo,#how{animation:none;opacity:1;scale:1;translate:0 0;transition:opacity .3s ease,scale .6s var(--spring),translate .6s var(--spring),display .35s allow-discrete}
@@ -482,6 +482,43 @@ body.offline main{grid-template-rows:auto}
 #arcade .pairs button.up{background:#f4f4f1;color:#111}
 #arcade .pairs button.ok{background:#cfae3a;color:#111}#arcade .holes button.ok{background:#f4f4f1;color:#111}
 #arcade .again{padding:14px 28px;border-radius:99px;background:#cfae3a;color:#111;font-weight:700}
+/* three projects, all the same size */
+@media (min-width:820px) and (min-height:501px){
+  main{grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+  header{grid-column:span 6}
+  .tile.logo,.tile.clock{grid-column:span 3}
+  .app{grid-column:span 4;min-height:250px;padding:28px}
+  .app h2{font-size:clamp(25px,2.6vw,30px)}
+}
+@media (max-width:819px) and (orientation:portrait){
+  main{grid-template-rows:none;align-content:center}
+  .app{flex-wrap:nowrap;align-content:center;min-height:104px;padding:18px 20px;gap:16px;border-radius:32px}
+  .app>span:nth-child(2){order:0;width:auto;min-width:0}
+  .app h2{font-size:clamp(20px,6.4vw,30px)}
+  .app p{font-size:14px}
+  .icon{width:56px;height:56px}
+  .go{font-size:24px}
+  .go svg{width:24px;height:24px}
+}
+@media (orientation:landscape) and (max-height:500px){
+  main{grid-template-columns:repeat(12,minmax(0,1fr))}
+  header{grid-column:span 6}
+  .tile.logo,.tile.clock{grid-column:span 3}
+  .app{grid-column:span 4;flex-wrap:wrap;gap:10px}
+  .app h2{font-size:20px}
+  .go{display:none}
+}
+/* roomier spacing on phones */
+@media (max-width:819px) and (orientation:portrait){
+  body{padding:max(28px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left))}
+  main{min-height:calc(100vh - 56px);min-height:calc(100svh - 56px);gap:20px 16px}
+  header{padding-bottom:10px}
+  .tile.logo,.tile.clock{max-width:170px;margin-bottom:8px}
+  .app{min-height:124px;padding:26px 20px;gap:16px}
+  .app h2{font-size:clamp(20px,5.6vw,26px);white-space:nowrap}
+  .app p{line-height:1.4;margin-top:6px}
+  footer{margin-top:12px}
+}
 </style>
 </head>
 <body>
@@ -501,7 +538,7 @@ body.offline main{grid-template-rows:auto}
     <small id="date">Today</small>
   </div>
 
-  <a draggable="false" class="tile app gold" href="https://script.google.com/macros/s/AKfycbxAY4NqzEKHhZ1E93ryb59xAt92aJsT_jvvIIDmqNhEOTxuJ9mzGWDn9F07qKRfQtAIHg/exec">
+  <a draggable="false" class="tile app gold" href="https://script.google.com/macros/s/AKfycbyfHZ9o1Ylum08l2Ja62Zz9Ry0WQkVlYrffrqXq4inKpxCL-wuQF6FcuNHD-XVJ8KyKWA/exec">
     <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="7" r="4"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><circle cx="17" cy="17" r="4"/></svg></span>
     <span><h2>Our Project</h2><p>Project space</p></span>
     <span class="go" aria-hidden="true"><svg viewBox="0 0 25 25" aria-hidden="true"><circle cx="7.5" cy="2.5" r="1.9" style="--d:5"/><circle cx="12.5" cy="2.5" r="1.9" style="--d:6"/><circle cx="17.5" cy="2.5" r="1.9" style="--d:7"/><circle cx="22.5" cy="2.5" r="1.9" style="--d:8"/><circle cx="22.5" cy="7.5" r="1.9" style="--d:7"/><circle cx="22.5" cy="12.5" r="1.9" style="--d:6"/><circle cx="22.5" cy="17.5" r="1.9" style="--d:5"/><circle cx="17.5" cy="7.5" r="1.9" style="--d:6"/><circle cx="12.5" cy="12.5" r="1.9" style="--d:4"/><circle cx="7.5" cy="17.5" r="1.9" style="--d:2"/><circle cx="2.5" cy="22.5" r="1.9" style="--d:0"/></svg></span>
@@ -510,6 +547,12 @@ body.offline main{grid-template-rows:auto}
   <a draggable="false" class="tile app" href="https://script.google.com/macros/s/AKfycbyGy1kug1nUPglYRkleinsAFybzrSPOdudM3I2Tql9FELPJYjAc7q38m-mL5ph8m_Bz/exec">
     <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
     <span><h2>File Sharing</h2><p>Upload and share files</p></span>
+    <span class="go" aria-hidden="true"><svg viewBox="0 0 25 25" aria-hidden="true"><circle cx="7.5" cy="2.5" r="1.9" style="--d:5"/><circle cx="12.5" cy="2.5" r="1.9" style="--d:6"/><circle cx="17.5" cy="2.5" r="1.9" style="--d:7"/><circle cx="22.5" cy="2.5" r="1.9" style="--d:8"/><circle cx="22.5" cy="7.5" r="1.9" style="--d:7"/><circle cx="22.5" cy="12.5" r="1.9" style="--d:6"/><circle cx="22.5" cy="17.5" r="1.9" style="--d:5"/><circle cx="17.5" cy="7.5" r="1.9" style="--d:6"/><circle cx="12.5" cy="12.5" r="1.9" style="--d:4"/><circle cx="7.5" cy="17.5" r="1.9" style="--d:2"/><circle cx="2.5" cy="22.5" r="1.9" style="--d:0"/></svg></span>
+  </a>
+
+  <a draggable="false" class="tile app wide" href="https://script.google.com/macros/s/AKfycbxPJT-MEaGQA-dVt1WydoY8fF5f7WypPvmkcLpiv7slfZiNcoFT6g2QAY7jFlWXZjf9yA/exec">
+    <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 6 2.6 12l6 6 1.8-1.8L6.2 12l4.2-4.2zM15.4 6l-1.8 1.8 4.2 4.2-4.2 4.2 1.8 1.8 6-6z"/></svg></span>
+    <span><h2>NotAWebsite</h2><p>Test and upload HTML code</p></span>
     <span class="go" aria-hidden="true"><svg viewBox="0 0 25 25" aria-hidden="true"><circle cx="7.5" cy="2.5" r="1.9" style="--d:5"/><circle cx="12.5" cy="2.5" r="1.9" style="--d:6"/><circle cx="17.5" cy="2.5" r="1.9" style="--d:7"/><circle cx="22.5" cy="2.5" r="1.9" style="--d:8"/><circle cx="22.5" cy="7.5" r="1.9" style="--d:7"/><circle cx="22.5" cy="12.5" r="1.9" style="--d:6"/><circle cx="22.5" cy="17.5" r="1.9" style="--d:5"/><circle cx="17.5" cy="7.5" r="1.9" style="--d:6"/><circle cx="12.5" cy="12.5" r="1.9" style="--d:4"/><circle cx="7.5" cy="17.5" r="1.9" style="--d:2"/><circle cx="2.5" cy="22.5" r="1.9" style="--d:0"/></svg></span>
   </a>
 
@@ -1048,7 +1091,7 @@ const BIO={
   name:'crossdht',
   cards:[ // emoji, title, text
     ['👋','Who am I?','Write who you are here.'],
-    ['🛠️','Building','This portal, with Our Project and File Sharing.'],
+    ['🛠️','Building','This portal, with Our Project, File Sharing and NotAWebsite.'],
     ['🎮','I like','Write your hobbies here.'],
     ['🍜','Favourite food','Write it here.']
   ],
@@ -1313,7 +1356,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
     }catch(e){console.warn('Offline support unavailable',e)}
   });
 }
-// the two apps live on Google, so say when they can't be opened
+// the apps live on Google, so say when they can't be opened
 (()=>{
   const sub=document.querySelector('header p'),text=sub.textContent;
   const update=()=>{
